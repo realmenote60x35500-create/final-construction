@@ -1,0 +1,357 @@
+/* =====================================================================
+   responsive.css
+   enhance.css ke BAAD link karein (sab se last). Purana code change nahi hota.
+   Breakpoints: 1441+ | 1200 | 1100-901 (nav compact) | 1024 | 900 (menu)
+                768 | 640 | 480 | 360 | landscape phones | touch devices
+   ===================================================================== */
+
+html { -webkit-text-size-adjust: 100%; }
+body { overflow-x: hidden; }
+img { max-width: 100%; }
+header { z-index: 50; }
+
+.contact-section .contact-info p { min-width: 0; overflow-wrap: anywhere; }
+.est-break li div span { min-width: 0; }
+
+/* ---------- contact form extras (contact.js ke liye) ---------- */
+.contact-form .form-status {
+    min-height: 1.4em;
+    margin-top: 12px;
+    font-size: .95rem;
+    font-weight: 600;
+    text-align: center;
+}
+.contact-form .form-status.ok { color: #1b7a4b; }
+.contact-form .form-status.err { color: #b43232; }
+.contact-section .contact-form .form-input.invalid {
+    border-color: #d64545;
+    box-shadow: 0 0 0 3px rgba(214, 69, 69, .18);
+}
+.contact-form .submit-button:disabled { opacity: .7; cursor: not-allowed; }
+
+/* ---------- bohat bari screens ---------- */
+@media (min-width: 1441px) {
+    .section-content { max-width: 1320px; }
+}
+
+/* ---------- laptop / chhoti desktop ---------- */
+@media (max-width: 1200px) {
+    .section-content { padding-left: 30px; padding-right: 30px; }
+    .hero-section .hero-image-wrapper { flex-basis: 400px; margin-right: 0; }
+    .about-section .about-details { max-width: 62%; }
+}
+
+/* ---------- nav links 901px se 1100px tak compact (overflow na ho) ---------- */
+@media (min-width: 901px) and (max-width: 1100px) {
+    header .navbar { padding: 14px 24px; }
+    .navbar .nav-logo .logo-text { font-size: 1.35rem; }
+    .navbar .nav-context { gap: 2px; }
+    .navbar .nav-context .nav-link { padding: 9px 11px; font-size: .84rem; }
+}
+
+/* ---------- tablet landscape ---------- */
+@media (max-width: 1024px) {
+    .hero-section .section-content { gap: 30px; }
+    .about-section .section-content { gap: 40px; }
+    .about-section .about-image-wrapper .about-image { width: 240px; height: 240px; }
+    .stats-band .stat-item { padding: 6px 10px; }
+    .est-form, .est-result { padding: 30px 26px; }
+    .contact-section .section-content { gap: 30px; }
+    .engineers-section .slider-wrapper { margin-left: 40px; margin-right: 40px; }
+}
+
+/* =====================================================================
+   900px aur neeche: tablet portrait + mobile  (hamburger menu yahan se)
+   ===================================================================== */
+@media (max-width: 900px) {
+
+    /* ASAL BUG: header ka backdrop-filter "position:fixed" bachon ko header ke
+       andar qaid kar deta tha, isi liye menu transparent/ulta dikhta tha.
+       Mobile par filter hata kar solid colour diya. */
+    header,
+    header.scrolled {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        background: #10291f;
+    }
+    header .navbar { padding: 12px 20px; }
+
+    /* hamburger button */
+    .navbar #menu-open-button {
+        width: 44px;
+        height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.15rem;
+        color: #fff;
+        background: rgba(255, 255, 255, .06);
+        border: 1px solid rgba(255, 255, 255, .2);
+        border-radius: 12px;
+    }
+
+    /* side drawer */
+    header .navbar .nav-context {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: min(300px, 84vw);
+        height: 100vh;
+        height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 6px;
+        padding: 86px 18px 28px;
+        background: linear-gradient(180deg, #10291f 0%, #183b32 100%);
+        border-right: 3px solid var(--gold);
+        box-shadow: none;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        transform: translateX(-102%);
+        visibility: hidden;
+        transition: transform .3s ease, visibility 0s linear .3s;
+        z-index: 10;
+    }
+    body.show-mobile-menu header .navbar .nav-context {
+        transform: none;
+        visibility: visible;
+        box-shadow: 18px 0 40px rgba(0, 0, 0, .45);
+        transition: transform .3s ease, visibility 0s;
+    }
+    .navbar .nav-context::before {
+        content: "MENU";
+        position: absolute;
+        top: 29px;
+        left: 24px;
+        font-family: var(--head);
+        font-weight: 700;
+        font-size: .8rem;
+        letter-spacing: .28em;
+        color: var(--gold-soft);
+    }
+    .navbar .nav-context .nav-item,
+    .navbar .nav-context .navs-item { width: 100%; }
+
+    header .navbar .nav-context .nav-link {
+        display: block;
+        width: 100%;
+        margin: 0;
+        padding: 13px 18px;
+        font-size: 1rem;
+        font-weight: 500;
+        text-align: left;
+        color: #e6f0ec;
+        background: transparent;
+        border-radius: 12px;
+    }
+    header .navbar .nav-context .nav-link:hover,
+    header .navbar .nav-context .nav-link:focus-visible {
+        color: var(--gold-soft);
+        background: rgba(196, 154, 69, .18);
+    }
+    header .navbar .nav-context .nav-link.active {
+        color: var(--green-deep);
+        background: var(--gold);
+        font-weight: 700;
+    }
+
+    /* close (X) button */
+    .navbar #menu-close-button {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        width: 44px;
+        height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.15rem;
+        color: var(--gold);
+        background: rgba(255, 255, 255, .08);
+        border-radius: 50%;
+    }
+    .navbar #menu-close-button:hover { color: var(--green-deep); background: var(--gold); }
+
+    /* menu khulne par peeche ka dark overlay */
+    body.show-mobile-menu header::before {
+        background: rgba(6, 16, 12, .62);
+        -webkit-backdrop-filter: blur(4px);
+        backdrop-filter: blur(4px);
+    }
+    body.show-mobile-menu { overflow: hidden; }
+    body.show-mobile-menu .to-top { opacity: 0; pointer-events: none; }
+
+    /* hero */
+    .hero-section { min-height: 100vh; min-height: 100svh; }
+    .hero-section .section-content {
+        min-height: 100vh;
+        min-height: 100svh;
+        padding: 96px 24px 48px;
+        gap: 36px;
+    }
+    .hero-section .hero-details { width: 100%; }
+    .hero-section .hero-details .buttons { flex-wrap: wrap; }
+    .hero-section .hero-image-wrapper { flex: 0 1 auto; max-width: 320px; }
+
+    /* stats */
+    .stats-band { padding: 36px 0; }
+
+    /* about */
+    .about-section { padding: 80px 0; }
+    .about-section .section-content { gap: 44px; }
+    .about-section .about-image-wrapper .about-image {
+        width: 240px;
+        height: 240px;
+        max-width: 100%;
+    }
+    .about-section .about-details { width: 100%; max-width: 100%; }
+
+    /* services / portfolio / engineers */
+    .services-section .services-list { gap: 22px; }
+    .portfolio-section .portfolio-list { gap: 20px; }
+    .engineers-section .slider-wrapper { margin-left: 20px; margin-right: 20px; }
+
+    /* contact: dono blocks poori width par */
+    .contact-section .section-content { gap: 28px; }
+    .contact-section .contact-info-list,
+    .contact-section .contact-form { flex: none; width: 100%; max-width: 100%; }
+
+    /* footer */
+    .footer-section .section-content {
+        padding: 0 24px;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px 28px;
+    }
+
+    /* iPhone par input zoom na ho */
+    .contact-section .contact-form .form-input,
+    .est-field input,
+    .est-field select { font-size: 16px; }
+}
+
+/* ---------- tablet portrait / bari phone ---------- */
+@media (max-width: 768px) {
+    .section-content { padding-left: 20px; padding-right: 20px; }
+    .hero-section .section-content { padding-left: 20px; padding-right: 20px; }
+    .section-title { padding: 54px 0 46px; font-size: 1.45rem; }
+    .about-section .about-details .section-title { padding: 0; }
+
+    .about-section { padding: 70px 0; }
+    .services-section { padding: 20px 0 80px; }
+    .engineers-section,
+    .portfolio-section,
+    .estimator-section,
+    .faq-section,
+    .contact-section { padding: 20px 0 80px; }
+
+    .engineers-section .slider-wrapper { margin-left: 0; margin-right: 0; }
+    .engineers-section .engineers { padding: 28px 20px; }
+    .engineers-section .engineers .user-image { width: 150px; height: 150px; margin-bottom: 22px; }
+
+    .est-card { border-radius: 20px; }
+    .est-form h3 { font-size: 1.2rem; }
+    .contact-section .contact-form { border-radius: 18px; }
+}
+
+/* ---------- phone ---------- */
+@media (max-width: 640px) {
+    .portfolio-section .portfolio-list {
+        grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+        gap: 14px;
+    }
+    .portfolio-section .portfolio-list .portfolio-item { border-radius: 14px; }
+
+    .footer-section { padding: 24px 0; }
+    .footer-section .section-content {
+        flex-direction: column;
+        padding: 0 20px;
+        gap: 14px;
+        text-align: center;
+    }
+    .lightbox { padding: 14px; }
+    .lightbox img { max-height: 70vh; }
+}
+
+/* ---------- chhota phone ---------- */
+@media (max-width: 480px) {
+    .section-content,
+    .hero-section .section-content { padding-left: 16px; padding-right: 16px; }
+    header .navbar { padding: 10px 16px; }
+    .navbar .nav-logo .logo-text { font-size: 1.35rem; }
+
+    .hero-section .section-content { padding-top: 88px; padding-bottom: 40px; gap: 30px; }
+    .hero-section .hero-image-wrapper { max-width: 240px; }
+    .hero-section .hero-image {
+        border-radius: 22px;
+        box-shadow: 10px 10px 0 -2px rgba(196, 154, 69, .85), 0 20px 40px rgba(0, 0, 0, .35);
+    }
+    .hero-section .hero-details .title { font-size: 1rem; }
+    .hero-section .hero-details .subtitle { font-size: clamp(1.7rem, 8.4vw, 2.2rem); }
+    .hero-section .hero-details .description { font-size: 1rem; margin: 18px 0 28px; }
+    .hero-section .hero-details .buttons {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        max-width: 300px;
+        margin: 0 auto;
+    }
+    .hero-section .hero-details .button { text-align: center; }
+
+    .stats-band { padding: 30px 0; }
+    .stats-band .stat-item { padding: 4px 8px; }
+    .stats-band .stat-item span { font-size: .82rem; }
+
+    .about-section .about-image-wrapper .about-image { width: 200px; height: 200px; }
+    .about-section .about-details .text { font-size: 1rem; line-height: 1.75; margin: 30px 0 24px; }
+
+    .services-section .services-list { gap: 18px; }
+    .services-section .services-list .services-option { padding: 16px 16px 24px; border-radius: 18px; }
+
+    .est-form, .est-result { padding: 22px 16px; }
+    .faq-list summary { padding: 15px 16px; font-size: 1rem; }
+    .faq-list details p { padding: 0 16px 18px; }
+
+    .contact-section .contact-info-list .contact-info { padding: 12px 14px; gap: 14px; }
+    .contact-section .contact-info i { width: 38px; height: 38px; }
+    .contact-section .contact-form { padding: 22px 16px; }
+
+    .to-top { right: 14px; width: 44px; height: 44px; }
+    .toast { padding: 12px 18px; font-size: .92rem; }
+}
+
+/* ---------- bohat chhoti screen (320-360px) ---------- */
+@media (max-width: 360px) {
+    .section-content,
+    .hero-section .section-content { padding-left: 14px; padding-right: 14px; }
+    .navbar .nav-logo .logo-text { font-size: 1.2rem; }
+    .section-title { font-size: 1.25rem; letter-spacing: .04em; }
+    .hero-section .hero-image-wrapper { max-width: 210px; }
+    .stats-band .stat-item b { font-size: 1.7rem; }
+    .est-total { font-size: 1.7rem; }
+    .engineers-section .engineers { padding: 24px 14px; }
+}
+
+/* ---------- landscape phone (kam height) ---------- */
+@media (max-height: 520px) and (orientation: landscape) {
+    .hero-section,
+    .hero-section .section-content { min-height: auto; }
+    .hero-section .section-content { padding-top: 84px; padding-bottom: 36px; }
+}
+@media (max-width: 900px) and (max-height: 520px) {
+    header .navbar .nav-context { padding-top: 70px; gap: 2px; }
+    header .navbar .nav-context .nav-link { padding: 9px 16px; }
+    .lightbox img { max-height: 68vh; }
+}
+
+/* ---------- touch devices: hover wali effects band ---------- */
+@media (hover: none) {
+    .services-section .services-list .services-option:hover,
+    .engineers-section .engineers:hover,
+    .contact-section .contact-info-list .contact-info:hover { transform: none; }
+    .portfolio-section .portfolio-item:hover .portfolio-image { transform: none; }
+    .portfolio-section .portfolio-item::after { display: none; }
+}
