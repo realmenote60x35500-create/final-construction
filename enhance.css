@@ -131,16 +131,6 @@ header .navbar {
         linear-gradient(160deg, #10291f, #183b32 58%, #1d4a3d)
 }
 
-.hero-section::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 8px;
-    background: repeating-linear-gradient(135deg, var(--gold) 0 18px, var(--green-deep) 18px 36px)
-}
-
 .hero-section .section-content {
     padding-top: 90px;
     padding-bottom: 40px;
